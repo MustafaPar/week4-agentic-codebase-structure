@@ -6,7 +6,7 @@ A tiny FastAPI + SQLite service that you will make easier for a coding agent to 
 
 ```bash
 pip install -r requirements.txt
-pytest                       # 3 tests should pass
+pytest                       # 14 tests should pass (3 original + 11 for the custom alias)
 uvicorn main:app --reload    # http://localhost:8000  (docs at /docs)
 ```
 

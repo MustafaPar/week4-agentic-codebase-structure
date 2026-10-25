@@ -4,10 +4,10 @@
 
 ## 1. What is in `AGENTS.md`, and why is it broadly available?
 
-`AGENTS.md` (53 lines) covers what the service does, a file map, install/run/test
-commands, product boundaries (no auth, frontend, new dependencies, or restructuring), and
-the workflow understand → test → implement → verify. Every task needs this orientation, so
-it is always loaded; area-specific detail was kept out to save context.
+`AGENTS.md` (55 lines) covers what the service does, a file map, install/run/test
+commands, product boundaries (what does not belong in the service), and the workflow
+understand → test → implement → verify. Every task needs this orientation, so it is always
+loaded; area-specific detail was kept out to save context.
 
 ## 2. What instruction is scoped, and when does it load?
 
@@ -21,33 +21,32 @@ so loading it for every task would waste context. It activates for files under `
 `.claude/skills/implement-feature/SKILL.md` encodes the seven required steps: read the task
 and guidance, inspect code and tests, state behavior and affected files, add a failing
 behavioral test, make the smallest change, run `pytest`, then summarize changes and risks.
+In the Implement session, the agent skipped stating step 3 and relied on the approved
+Plan-stage plan instead.
 
 ## 4. How does Claude Code discover or invoke each artifact?
 
-Claude Code's memory file is `CLAUDE.md`, so each `CLAUDE.md` is one line, `@AGENTS.md`,
-importing the tool-neutral file. The root one loads at session start; `tests/CLAUDE.md`
-loads on demand when the agent works with files in `tests/`. Skills in
-`.claude/skills/<name>/SKILL.md` are invoked as `/implement-feature` or chosen
-automatically from their `description`. The Implement session started with
-`/implement-feature Task 1 ...`.
+The root `CLAUDE.md` imports `@AGENTS.md` at session start, so that guidance is always in
+context. `tests/CLAUDE.md` is attached on demand when the agent first reads a file in
+`tests/`. The logs showed an `@AGENTS.md` import there was *not* expanded, so I replaced it
+with a sentence telling the agent to read `tests/AGENTS.md`. A fresh read-only session
+confirmed the sentence appears after reading `tests/test_main.py`, and the agent then opened
+`tests/AGENTS.md` (the root `AGENTS.md` also points there). The skill is invoked as
+`/implement-feature`, as the Implement session was.
 
 ## 5. What did planning or review identify that improved the result?
 
-Each stage ran as a separate, fresh headless session. Transcripts are in `docs/sessions/`.
-The **plan** found two real problems. First, a custom alias such as `c` can take a code that
-the base62 generator would produce later, which would make the `UNIQUE` update crash with a
-500. The fix is a retry that skips taken codes, with a test using an isolated database.
-Second, tests share a persistent `links.db`, so fixed alias strings would fail with 409 on
-the second run. The tests use unique aliases instead. It also proposed reserving `docs`,
-`redoc`, and `shorten`, because `/docs` would shadow an alias. The **review** ran `pytest`
-three ways and returned **ACCEPT**. Its minor notes, such as adding `from None` to the 409
-`raise`, were optional and left as reviewed.
+Each stage was a separate, fresh headless session (transcripts in `docs/sessions/`). The
+**plan** found two real problems: an alias such as `c` could claim a code the base62
+generator produces later, crashing the `UNIQUE` update with a 500 (fixed with a retry and an
+isolated-database test); and tests sharing a persistent `links.db` would fail on reruns if
+they used fixed aliases (fixed with unique aliases). The **review** ran `pytest` three ways
+and returned **ACCEPT**; its minor notes were optional and left as reviewed.
 
 ## 6. What did I learn?
 
 Agent guidance works best in layers: a short always-on map, rules that load only where they
-apply, and procedures packaged as skills that run on request. Separating plan, implement,
-and review mattered more than I expected: the read-only planning session found the
-collision bug before any code existed. Writing the testing rules down (especially
-"independent on repeated runs") directly shaped the agent's tests. The planning session was told only
-where the task list was; it located the code, tests, and `pytest` command on its own.
+apply, and procedures packaged as skills. Separating the stages mattered: the read-only
+planning session, told only where the task list was, found the collision bug before any code
+existed. Writing the testing rules down directly shaped the agent's tests. I also learned to
+verify loading in the logs instead of assuming it, because the nested import failed silently.
