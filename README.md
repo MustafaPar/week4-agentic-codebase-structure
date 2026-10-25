@@ -21,7 +21,8 @@ curl -X POST localhost:8000/shorten -H 'Content-Type: application/json' \
 ## Files
 
 - `main.py` — the app (`POST /shorten`, `GET /{code}`)
-- `test_main.py` — the existing pytest suite
+- `tests/test_main.py` — the existing pytest suite
+- `AGENTS.md`, `tests/AGENTS.md`, `.claude/skills/implement-feature/SKILL.md` — guidance for coding agents
 - `docs/TASKS.md` — choose one feature to implement
 
 Start by running the existing tests, then read all three files before adding agent guidance.
