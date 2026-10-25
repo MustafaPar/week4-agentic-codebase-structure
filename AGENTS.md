@@ -8,6 +8,8 @@ A tiny FastAPI + SQLite service that turns long `http(s)` URLs into short codes
 and redirects visitors from a short code to the original URL.
 
 - `POST /shorten` with `{"url": "https://..."}` returns `{"code": ..., "short_url": "/<code>"}`.
+  An optional `alias` (1–32 chars of `A-Z a-z 0-9 _ -`, not `shorten`/`docs`/`redoc`)
+  becomes the code; a taken alias returns `409`, an invalid alias or URL returns `400`.
 - `GET /{code}` returns a `307` redirect, or `404` for an unknown code.
 
 ## Where things are

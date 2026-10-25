@@ -1,6 +1,10 @@
 # Stage 2 — Implement (via the implement-feature skill)
 
-> Real headless Claude Code session (`claude -p`), converted verbatim from its stream-json log.
+> Real headless Claude Code session (`claude -p`), converted from its stream-json log.
+> The prompt and the agent's text are verbatim. Each tool call is shown by tool name and its
+> main argument (command or file path); edit contents are not shown — see the git history for
+> the actual code changes. Tool results are in collapsed blocks, cut at 1,500 characters where
+> marked `[truncated N chars]`, with triple backticks replaced by `ʼʼʼ` so the Markdown renders.
 > Model: `claude-opus-5-5` · permission mode: `acceptEdits` · turns: 15 · duration: 67s · error: False
 
 **Prompt:**

@@ -49,5 +49,5 @@ Agent guidance works best in layers: a short always-on map, rules that load only
 apply, and procedures packaged as skills that run on request. Separating plan, implement,
 and review mattered more than I expected: the read-only planning session found the
 collision bug before any code existed. Writing the testing rules down (especially
-"independent on repeated runs") directly shaped the agent's tests, and each fresh session
-found the files and the verification command without being told.
+"independent on repeated runs") directly shaped the agent's tests. The planning session was told only
+where the task list was; it located the code, tests, and `pytest` command on its own.
