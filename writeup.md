@@ -28,8 +28,8 @@ Plan-stage plan instead.
 
 The root `CLAUDE.md` imports `@AGENTS.md` at session start, so that guidance is always in
 context. `tests/CLAUDE.md` is attached on demand when the agent first reads a file in
-`tests/`. The logs showed an `@AGENTS.md` import there was *not* expanded, so I replaced it
-with a sentence telling the agent to read `tests/AGENTS.md`. A fresh read-only session
+`tests/`. The logs showed an `@AGENTS.md` import there was *not* expanded, so Claude Code,
+with my approval, replaced it with a sentence telling the agent to read `tests/AGENTS.md`. A fresh read-only session
 confirmed the sentence appears after reading `tests/test_main.py`, and the agent then opened
 `tests/AGENTS.md` (the root `AGENTS.md` also points there). The skill is invoked as
 `/implement-feature`, as the Implement session was.
