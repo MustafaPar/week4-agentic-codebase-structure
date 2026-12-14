@@ -1,6 +1,6 @@
 # Week 4 Writeup — Structuring a Repo for Agents
 
-**Agent:** Claude Code (`claude-opus-5-5`). **Task:** 1, Custom alias. **Result:** 14 tests pass (3 original, 11 new).
+**Agent:** Claude Code (`claude-opus-5-5`). **Task:** 1, Custom alias. **Result:** 14 tests pass (3 original, 11 new). The reflections are based on my own thoughts and were translated from Turkish into English with AI assistance.
 
 ## 1. What is in `AGENTS.md`, and why is it broadly available?
 
@@ -45,8 +45,7 @@ and returned **ACCEPT**; its minor notes were optional and left as reviewed.
 
 ## 6. What did I learn?
 
-Agent guidance works best in layers: a short always-on map, rules that load only where they
-apply, and procedures packaged as skills. Separating the stages mattered: the read-only
-planning session, told only where the task list was, found the collision bug before any code
-existed. Writing the testing rules down directly shaped the agent's tests. I also learned to
-verify loading in the logs instead of assuming it, because the nested import failed silently.
+I find separating tasks useful because multitasking is quite hard, and each task should be evaluated
+and filtered separately for more accurate work. I think the work should be reviewed, because AI can
+also make mistakes. I would like to define the rules in advance. I think this helps AI understand
+which areas to focus on and what to pay attention to.
